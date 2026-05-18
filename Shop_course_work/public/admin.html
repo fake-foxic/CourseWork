@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель | ElectroCity</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container { 
+            max-width: 1000px; 
+            margin: 20px auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #333; 
+            color: white; 
+        }
+        .status-select { 
+            padding: 5px; 
+            border-radius: 4px; 
+        }
+        .btn-update { 
+            background: #28a745; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" style="text-decoration: none; color: inherit;"><h1>ElectroCity (Admin)</h1></a>
+        <div id="user-menu"></div>
+    </header>
+
+    <main class="admin-container">
+        <h2>Управление заказами</h2>
+        <table id="all-orders-table">
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Клиент</th>
+                    <th>Сумма</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody id="admin-orders-list">
+                <!-- Загрузка всех заказов -->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

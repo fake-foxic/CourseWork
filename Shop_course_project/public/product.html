@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Товар</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили специально для этой страницы */
+        .product-container { 
+            display: flex; 
+            gap: 40px; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            margin-top: 20px; 
+            flex-wrap: wrap; 
+        }
+        .product-image { 
+            flex: 1; 
+            min-width: 300px; 
+            text-align: center; 
+        }
+        .product-image img { 
+            max-width: 100%; 
+            max-height: 400px; 
+            object-fit: contain; 
+        }
+        
+        .product-info { 
+            flex: 1; 
+            min-width: 300px; 
+        }
+        .product-rating { 
+            color: #ffc107; 
+            font-size: 1.2em; 
+            margin-bottom: 10px; 
+        }
+        .product-price { 
+            font-size: 2em; 
+            color: green; 
+            font-weight: bold; 
+            margin: 20px 0; 
+        }
+        
+        .specs-box { 
+            background: #f9f9f9; 
+            padding: 15px; 
+            border-radius: 5px; 
+            margin-top: 20px; 
+        }
+        .specs-box h4 { 
+            margin-top: 0; 
+        }
+        .specs-list li { 
+            margin-bottom: 5px; 
+        }
+
+        .reviews-section { 
+            margin-top: 40px; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+        }
+        .review { 
+            border-bottom: 1px solid #eee; 
+            padding: 15px 0; 
+        }
+        .review:last-child { 
+            border-bottom: none; 
+        }
+        .review-author { 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ElectroCity</h1>
+        <div style="display: flex; gap: 10px;">
+            <a href="index.html" class="nav-btn">← Каталог</a>
+            <a href="cart.html" class="nav-btn">Корзина (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="loading">Загрузка...</div>
+
+        <!-- Основной блок товара -->
+        <div class="product-container hidden" id="product-content">
+            <!-- Левая часть (фото) -->
+            <div class="product-image">
+                <img id="p-img" src="" alt="">
+            </div>
+
+            <!-- Правая часть (инфо) -->
+            <div class="product-info">
+                <h1 id="p-title">Название товара</h1>
+                <div class="product-rating">★ <span id="p-rating">0.0</span></div>
+                
+                <div class="product-price"><span id="p-price">0</span> BYN</div>
+                
+                <p id="p-desc">Описание...</p>
+
+                <!-- Характеристики -->
+                <div class="specs-box">
+                    <h4>Характеристики:</h4>
+                    <ul class="specs-list" id="p-specs">
+                    </ul>
+                </div>
+
+                <br>
+                <!-- Логика добавления в корзину (как на главной) -->
+                <button class="checkout-btn" id="add-btn" onclick="">В корзину</button>
+            </div>
+        </div>
+
+        <div class="reviews-section hidden" id="reviews-block">
+            <h2>Отзывы (<span id="reviews-count">0</span>)</h2>
+            
+            <!-- Место, куда JS будет вставлять отзывы -->
+            <div id="reviews-list">
+                <!-- Отзывы -->
+            </div>
+
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
+
+            <!-- Форма добавления нового отзыва -->
+            <h3>Оставить отзыв</h3>
+            <form id="review-form" onsubmit="event.preventDefault(); submitReview();">
+                <div style="margin-bottom: 10px;">
+                    <input type="text" id="review-author" placeholder="Ваше имя" required style="width: 100%; padding: 8px;">
+                </div>
+                
+                <div style="margin-bottom: 10px;">
+                    <label>Оценка:</label>
+                    <select id="review-rating" style="padding: 8px;">
+                        <option value="5">5 - Отлично</option>
+                        <option value="4">4 - Хорошо</option>
+                        <option value="3">3 - Нормально</option>
+                        <option value="2">2 - Плохо</option>
+                        <option value="1">1 - Ужасно</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <textarea id="review-text" rows="3" placeholder="Ваш комментарий" required style="width: 100%; padding: 8px;"></textarea>
+                </div>
+
+                <button type="submit" class="nav-btn" style="border:none; cursor:pointer;">Отправить отзыв</button>
+            </form>
+        </div>
+
+    </main>
+
+    <script src="product.js"></script>
+</body>
+</html>

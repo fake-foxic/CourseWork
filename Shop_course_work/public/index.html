@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+        <!-- Ссылка на главную -->
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+            <h1>ElectroCity</h1>
+        </a>
+
+        <div class="search-wrap">
+            <!-- Поиск по названию -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Поиск товаров...">
+            </div>
+            
+            <!-- Фильтр по цене -->
+            <div class="price-filter">
+                <input type="number" id="min-price" placeholder="Цена от">
+                <input type="number" id="max-price" placeholder="до">
+                <span>BYN</span>
+            </div>
+
+            <button class="find-btn" onclick="searchProducts()">Найти</button>
+        </div>
+
+        <!-- Меню пользователя и корзина -->
+        <div class="header-controls">
+            <!-- Либо кнопка "Войти", либо имя и "Выйти" -->
+            <div id="user-menu"></div> 
+            
+            <a href="cart.html" class="nav-btn">
+                Корзина: <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <h2>Каталог товаров</h2>
+        <!-- Добавление карточек -->
+        <div id="products-grid" class="grid"></div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+<footer style="margin-top: 50px; padding: 20px; background: #333; color: white; text-align: center;">
+    <p>&copy; 2025 ElectroCity. Все права защищены.</p>
+    <a href="#" style="color: #aaa; font-size: 12px;">Пользовательское соглашение</a> | 
+    <a href="#" style="color: #aaa; font-size: 12px;">Политика конфиденциальности</a>
+    <p style="font-size: 10px; color: #777; margin-top: 10px;">Данный сайт является учебным проектом. Он не собирает реальные данные карт.</p>
+</footer>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и Регистрация</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .auth-form input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        .auth-form button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .toggle-link {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" style="text-decoration: none; color: inherit;">
+            <h1>ElectroCity</h1>
+        </a>
+    </header>
+
+    <div class="auth-container">
+        <!-- Форма входа -->
+        <div id="login-section">
+            <h2>Вход</h2>
+            <form id="login-form" class="auth-form">
+                <input type="email" id="login-email" placeholder="Ваш Email" required>
+                <input type="password" id="login-password" placeholder="Пароль" required>
+                
+                <!-- Галочка "Показать пароль" -->
+                <label style="text-align: left; font-size: 14px;">
+                    <input type="checkbox" onclick="togglePasswordVisibility('login-password')"> Показать пароль
+                </label>
+
+                <button type="submit">Войти</button>
+            </form>
+            <span class="toggle-link" onclick="toggleAuth('register')">Нет аккаунта? Зарегистрироваться</span>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="register-section" class="hidden">
+            <h2>Регистрация</h2>
+            <form id="register-form" class="auth-form">
+                <input type="text" id="reg-name" placeholder="Ваше Имя" required>
+                <input type="email" id="reg-email" placeholder="Ваш Email" required>
+                <input type="password" id="reg-password" placeholder="Придумайте Пароль" required>
+                <!-- Поле повтора пароля -->
+                <input type="password" id="reg-password-confirm" placeholder="Повторите Пароль" required>
+                
+                <label style="text-align: left; font-size: 14px;">
+                    <input type="checkbox" onclick="togglePasswordVisibility('reg-password', 'reg-password-confirm')"> Показать пароли
+                </label>
+
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <span class="toggle-link" onclick="toggleAuth('login')">Уже есть аккаунт? Войти</span>
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

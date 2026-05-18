@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина - ElectroCity</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили специально для корзины */
+        .cart-table { 
+            width: 100%; 
+            border-collapse: 
+            collapse; 
+            margin-top: 20px; 
+        }
+        .cart-table th, .cart-table td { 
+            padding: 10px; 
+            border-bottom: 1px solid #ddd; 
+            text-align: left; 
+        }
+        .total-price { 
+            font-size: 1.5em; 
+            font-weight: bold; 
+            margin-top: 20px; 
+            text-align: right; 
+        }
+        .checkout-btn { 
+            background: green; 
+            font-size: 1.2em; 
+            display: block; 
+            margin-left: auto; 
+            width: 200px; 
+        }
+        .delete-btn { 
+            background: #ff4d4d; 
+            width: auto; 
+            padding: 5px 10px; 
+            font-size: 0.8em; 
+        }
+        .back-link { display: inline-block; 
+            margin-top: 20px; 
+            color: #333; 
+            text-decoration: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Корзина</h1>
+        <a href="index.html" class="nav-btn">
+            ← Вернуться в каталог
+        </a>
+    </header>
+
+    <main>
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items">
+                <!-- Скрипт добавляет товары -->
+            </tbody>
+        </table>
+
+        <div class="total-price">
+            Итого: <span id="total-sum">0</span> BYN
+        </div>
+
+        <!-- Блок с кнопкой оформления -->
+        <div style="text-align: right; margin-top: 20px;">
+            <a href="checkout.html" class="checkout-btn">
+                Оформить заказ &rarr;
+            </a>
+        </div>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>
